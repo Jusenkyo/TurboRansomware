@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de análisis forense</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#222}
+section{border:1px solid #ddd;border-radius:8px;padding:1rem;margin:1rem 0}
+button{padding:.6rem 1rem}pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}
+</style></head>
+<body>
+<h1>Panel de análisis forense</h1>
+<p>Panel local del prototipo académico. No sustituye una plataforma SIEM/EDR.</p>
+<section><h2>Estado del servicio</h2><button onclick="health()">Consultar API</button><pre id="health">Sin consultar</pre></section>
+<section><h2>Analizar archivo de laboratorio</h2>
+<label>Ruta dentro de data/: <input id="path" size="48" value="data/generated/cifrados/"></label>
+<button onclick="analyze()">Analizar</button><pre id="result">Sin resultados</pre></section>
+<script>
+async function health(){try{let r=await fetch('http://127.0.0.1:8000/health');document.querySelector('#health').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.querySelector('#health').textContent='Inicia primero la API local.'}}
+async function analyze(){try{let r=await fetch('http://127.0.0.1:8000/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:document.querySelector('#path').value})});document.querySelector('#result').textContent=JSON.stringify(await r.json(),null,2)}catch(e){document.querySelector('#result').textContent=String(e)}}
+</script></body></html>
